@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: admin_head('Edit Identity')}"></head>
+
+<body>
+    <aside th:replace="~{fragments :: side_masthead}"></aside>
+
+    <div style="margin-left: 70px; padding: 40px 50px;">
+        
+        <div class="d-flex justify-content-between align-items-end mb-5 border-bottom pb-3">
+            <div>
+                <span style="font-family: 'Inter'; font-size: 0.7rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 2px;">
+                    Bureau of Records // Edit Mode
+                </span>
+                <h2 style="font-family: 'Playfair Display'; font-weight: 900; font-size: 2.5rem; color: var(--maroon); margin: 0;">
+                    Modify Identity.
+                </h2>
+                <p class="text-muted small mt-1" style="font-family: 'Lora';">Amending Document ID: <span th:text="${user.id}" class="fw-bold">0</span></p>
+            </div>
+            <a th:href="@{/admin/dashboard}" class="nav-link-custom text-decoration-none small fw-bold" style="color: var(--ink);">
+                <i class="fa-solid fa-arrow-left me-1"></i> BACK TO REGISTRY
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="admin-card p-5 shadow-sm" style="border-top: 4px solid var(--maroon);">
+                    <form th:action="@{/admin/update/{id}(id=${user.id})}" th:object="${user}" method="post">
+                        
+                        <input type="hidden" th:field="*{id}" />
+
+                        <div class="mb-4">
+                            <label class="form-label" style="font-family: 'Inter'; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--gold);">Full Legal Name</label>
+                            <input type="text" th:field="*{name}" class="form-control rounded-0 border-0 border-bottom" 
+                                   style="font-family: 'Lora'; font-size: 1.1rem; padding-left: 0;" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" style="font-family: 'Inter'; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--gold);">Electronic Correspondence (Email)</label>
+                            <input type="email" th:field="*{email}" class="form-control rounded-0 border-0 border-bottom" 
+                                   style="font-family: 'Lora'; font-size: 1.1rem; padding-left: 0;" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" style="font-family: 'Inter'; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--gold);">Security Credential (Password)</label>
+                            <input type="password" th:field="*{password}" class="form-control rounded-0 border-0 border-bottom" 
+                                   style="font-family: 'Lora'; font-size: 1.1rem; padding-left: 0;" required>
+                            <div class="small mt-2" style="font-family: 'Inter'; font-style: italic; color: #666; font-size: 0.75rem;">
+                                <i class="fa-solid fa-circle-info me-1" style="color: var(--maroon);"></i> 
+                                Credentials must be updated to maintain ledger integrity.
+                            </div>
+                        </div>
+
+                        <div class="mt-5 d-flex gap-3">
+                            <button type="submit" class="btn-chronicle flex-grow-1 py-3">
+                                <i class="fa-solid fa-pen-nib me-2"></i> UPDATE RECORD
+                            </button>
+                            <a th:href="@{/admin/dashboard}" class="btn border-dark rounded-pill flex-grow-1 py-3 text-dark fw-bold small text-decoration-none text-center" style="font-family: 'Inter'; font-size: 0.75rem;">
+                                DISCARD CHANGES
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-5 pt-4 text-center opacity-50 small">
+            © 2026 THE CHRONICLE // SENSITIVE DATA ACCESS
+        </footer>
+    </div>
+</body>
+</html>

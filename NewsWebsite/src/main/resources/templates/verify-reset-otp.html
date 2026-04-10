@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: admin_head('Verify Recovery')}">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<body style="background-color: var(--paper); font-family: 'Lora', serif;">
+    <div class="container-fluid">
+        <div class="row min-vh-100 align-items-center justify-content-center">
+            <div class="col-md-5 p-5" style="background: var(--heritage-paper); border: 1px solid var(--border); box-shadow: 20px 20px 60px rgba(0,0,0,0.05);">
+                
+                <div style="font-family: 'Inter'; font-size: 0.6rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 20px; opacity: 0.5;">
+                    AUTHENTICATION GATEWAY // SECURE LINE
+                </div>
+
+                <h2 style="font-family: 'Playfair Display'; font-weight: 900; font-size: 3rem; margin-bottom: 10px;">Verify.</h2>
+                <div style="width: 50px; height: 4px; background: var(--maroon); margin-bottom: 40px;"></div>
+
+                <div th:if="${error}" style="background: rgba(74, 10, 10, 0.05); color: var(--maroon); padding: 15px; border-left: 4px solid var(--maroon); margin-bottom: 30px; font-family: 'Inter'; font-weight: 700; font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-info me-2"></i>
+                    <span th:text="${error}">Notification</span>
+                </div>
+
+                <form th:action="@{/verify-reset-otp}" method="post">
+                    <label style="display: block; font-family: 'Inter'; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px;">Enter 6-Digit Recovery Cipher</label>
+                    <input type="text" name="userOtp" maxlength="6" style="width: 100%; padding: 20px; letter-spacing: 15px; text-align: center; font-size: 2rem; font-family: 'Inter'; font-weight: 900; background: white; border: 1px solid var(--border); margin-bottom: 30px; outline: none;" required>
+                    
+                    <button type="submit" style="width: 100%; padding: 18px; background: var(--maroon); color: white; border: none; font-family: 'Inter'; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;">
+                        Confirm Identity
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a th:href="@{/resend-reset-otp}" style="font-family: 'Inter'; font-size: 0.7rem; color: var(--maroon); text-decoration: none; font-weight: 900; letter-spacing: 1px; border-bottom: 1px solid var(--maroon); padding-bottom: 2px;">
+                        RESEND CIPHER
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+	<script th:inline="javascript">
+	    const otp = [[${displayOtp}]];
+	    const message = [[${message}]];
+	    if (otp) {
+	        Swal.fire({
+	            title: 'CIPHER ISSUED',
+	            html: `<p>${message}</p><h2 style="color: #4a0a0a; letter-spacing: 10px;">${otp}</h2>`,
+	            icon: 'success',
+	            confirmButtonColor: '#0f0f0f'
+	        });
+	    }
+	</script>
+</body>
+</html>

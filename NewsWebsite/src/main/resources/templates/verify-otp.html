@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments :: admin_head('Verify Identity')}"></th:block>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root { 
+            --maroon: #4a0a0a; --paper: #fdfcfb; --ink: #0f0f0f; 
+            --accent-gold: #8e7341; --heritage-paper: #f4f1ea; 
+            --border: rgba(0,0,0,0.12); --transition-speed: 0.6s ease; 
+        }
+        body.dark-mode { --paper: #0a0a0a; --ink: #fdfcfb; --heritage-paper: #161616; --border: rgba(255,255,255,0.12); }
+        
+        body, html { margin: 0; padding: 0; background-color: var(--paper); color: var(--ink); font-family: 'Lora', serif; transition: background var(--transition-speed); }
+
+        .page-wrapper {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            min-height: 100vh;
+        }
+
+        aside {
+            grid-column: 1;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+
+        .content-area {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .top-nav { 
+            padding: 25px 60px; 
+            background: var(--paper); 
+            border-bottom: 1px solid var(--border); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .login-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1.5fr 1fr; 
+            flex: 1; 
+        }
+
+        .col-text, .col-form, .col-visual { 
+            padding: 60px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            border-right: 1px solid var(--border);
+        }
+        .col-form { background: var(--heritage-paper); }
+        .col-visual { border-right: none; }
+
+        .signature-headline { font-family: 'Inter'; font-weight: 900; font-size: 3rem; text-transform: uppercase; border-bottom: 5px solid var(--ink); padding-bottom: 10px; margin-bottom: 30px; }
+        .input-otp { 
+            background: transparent; border: none; border-bottom: 2px solid var(--border); 
+            padding: 15px 0; color: var(--ink); width: 100%; margin-bottom: 30px; 
+            font-family: 'Inter'; font-weight: 900; font-size: 2.2rem; 
+            letter-spacing: 12px; text-align: center; 
+        }
+        .btn-luxe { 
+            background: var(--ink); color: var(--paper); border: none; padding: 20px; 
+            font-family: 'Inter'; font-weight: 900; text-transform: uppercase; 
+            letter-spacing: 2px; width: 100%; transition: 0.3s;
+        }
+        .btn-luxe:hover { background: var(--maroon); color: white; }
+
+        footer { 
+            background: var(--maroon); color: white; padding: 60px; 
+            transition: background var(--transition-speed);
+        }
+        footer:hover { background: var(--heritage-paper); color: var(--ink); }
+
+        .stack-label { font-family: 'Inter'; font-size: 0.6rem; font-weight: 900; letter-spacing: 3px; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 15px; }
+
+        @media (max-width: 1100px) { .login-grid { grid-template-columns: 1fr 1.5fr; } .col-text { display: none; } }
+        @media (max-width: 850px) { .login-grid { grid-template-columns: 1fr; } .col-visual { display: none; } }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <aside th:replace="~{fragments :: side_masthead}"></aside>
+
+        <div class="content-area">
+            <nav class="top-nav">
+                <div style="font-family: 'Inter'; font-weight: 900; font-size: 0.7rem; opacity: 0.5;">IDENTITY VETTING</div>
+                <div onclick="toggleDarkMode()" style="border:1px solid var(--border); padding:6px 16px; border-radius:50px; cursor:pointer;">
+                    <span id="theme-text" style="font-family:'Inter'; font-size:10px; font-weight:900;">INK MODE</span>
+                </div>
+            </nav>
+
+            <div class="login-grid">
+                <div class="col-text">
+                    <span class="stack-label">Security Protocol</span>
+                    <h3 style="font-family:'Playfair Display'; font-weight:900; font-size:2.5rem; line-height:1;">Finalize<br>Entry.</h3>
+                </div>
+
+                <div class="col-form">
+                    <h2 class="signature-headline">Verify.</h2>
+
+                    <div th:if="${error}" style="background: rgba(74, 10, 10, 0.1); color: var(--maroon); padding: 15px; border-left: 4px solid var(--maroon); margin-bottom: 20px; font-family: 'Inter'; font-weight: 700; font-size: 0.8rem;">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        <span th:text="${error}">Error Message</span>
+                    </div>
+
+                    <form th:action="@{/verify-otp}" method="post">
+                        <label class="stack-label">Enter Cipher</label>
+                        <input type="text" name="userOtp" class="input-otp" maxlength="6" required>
+                        <button type="submit" class="btn-luxe">Confirm Identity</button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <a th:href="@{/resend-otp}" style="font-family:'Inter'; font-size:0.7rem; color:var(--maroon); text-decoration:none; font-weight:900;">RESEND CODE</a>
+                    </div>
+                </div>
+                
+                <div class="col-visual">
+                    <div style="border:1px solid var(--ink); padding:5px; background:var(--paper);">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=2070&auto=format&fit=crop" style="width:100%; height:300px; object-fit:cover; filter:grayscale(1);">
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <h2 style="font-family:'Playfair Display'; font-weight:900; font-size:2rem;">The Chronicle.</h2>
+            </footer>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        /* Fetch attributes from Spring Boot Model */
+        const status = /*[[${status}]]*/ 'default';
+    const message = /*[[${message}]]*/ 'default';
+    const otp = /*[[${displayOtp}]]*/ null; 
+
+        // Initializing SweetAlert if conditions are met
+        if (otp) {
+            Swal.fire({
+                title: 'CIPHER ISSUED',
+                html: `
+                    <div style="font-family: 'Inter';">
+                        <p style="font-size: 0.9rem; letter-spacing: 1px; opacity: 0.8;">${message || 'SECURE ACCESS CODE:'}</p>
+                        <div style="background: #f4f1ea; border: 1px dashed #4a0a0a; padding: 20px; margin-top: 15px;">
+                            <h2 style="color: #4a0a0a; letter-spacing: 10px; font-weight: 900; margin: 0; font-size: 2.5rem;">${otp}</h2>
+                        </div>
+                    </div>
+                `,
+                icon: 'success',
+                iconColor: '#4a0a0a',
+                confirmButtonColor: '#0f0f0f',
+                confirmButtonText: 'PROCEED TO VETTING',
+                background: '#fdfcfb',
+                footer: '<span style="font-family: Inter; font-size: 0.6rem; font-weight: 900; opacity: 0.4;">THE CHRONICLE // IDENTITY UNIT</span>'
+            });
+        } else if (status === "error") {
+            Swal.fire({
+                icon: 'error',
+                title: 'SYSTEM ERROR',
+                text: message,
+                confirmButtonColor: '#4a0a0a'
+            });
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const themeText = document.getElementById('theme-text');
+            if(themeText) {
+                themeText.innerText = document.body.classList.contains('dark-mode') ? 'PAPER MODE' : 'INK MODE';
+            }
+        }
+    </script>
+</body>
+</html>

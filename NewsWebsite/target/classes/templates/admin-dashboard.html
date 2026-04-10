@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: admin_head('Records Management')}"></head>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- HERITAGE SYSTEM --- */
+        :root {
+            --maroon: #4a0a0a; --paper: #fdfcfb; --ink: #0f0f0f;
+            --accent-gold: #8e7341; --heritage-paper: #f4f1ea; 
+            --border: rgba(0,0,0,0.12);
+        }
+
+        body { 
+            background-color: var(--paper); color: var(--ink); 
+            font-family: 'Lora', serif; margin: 0;
+        }
+
+        .ledger-wrapper { margin-left: 80px; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* --- HEADER AREA --- */
+        .ledger-header { 
+            padding: 60px 60px 30px 60px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+
+        .stack-label { 
+            font-family: 'Inter'; font-size: 0.65rem; font-weight: 900; 
+            text-transform: uppercase; letter-spacing: 4px; color: var(--accent-gold); 
+            margin-bottom: 15px; display: block; 
+        }
+
+        .ledger-title { 
+            font-family: 'Playfair Display'; font-weight: 900; font-size: 3.5rem; 
+            line-height: 1; margin: 0; letter-spacing: -1px; 
+        }
+
+        /* --- DATA TABLE STYLING --- */
+        .table-container { padding: 40px 60px; flex-grow: 1; background: var(--paper); }
+        
+        #userTable { border-collapse: collapse !important; width: 100% !important; border: none !important; }
+        
+        #userTable thead th { 
+            font-family: 'Inter'; font-weight: 900; font-size: 0.7rem; 
+            text-transform: uppercase; letter-spacing: 1.5px; 
+            border-bottom: 3px solid var(--ink) !important; padding: 20px 10px;
+        }
+
+        #userTable tbody td { 
+            padding: 20px 10px; border-bottom: 1px solid var(--border); 
+            font-size: 0.95rem; vertical-align: middle;
+        }
+
+        .btn-chronicle {
+            background: var(--ink); color: var(--paper); border: none;
+            padding: 12px 25px; font-family: 'Inter'; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem;
+            transition: 0.3s;
+        }
+        .btn-chronicle:hover { background: var(--maroon); color: white; }
+
+        /* --- CUSTOM PAGINATION & SEARCH OVERRIDES --- */
+        .dataTables_wrapper .dataTables_filter input {
+            border: none; border-bottom: 2px solid var(--border);
+            border-radius: 0; padding: 8px 0; width: 300px;
+            font-family: 'Lora'; font-style: italic; background: transparent;
+            transition: 0.3s;
+        }
+        .dataTables_wrapper .dataTables_filter input:focus {
+            outline: none; border-bottom: 2px solid var(--maroon);
+        }
+
+        .dataTables_wrapper .dataTables_paginate {
+            margin-top: 30px; padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            font-family: 'Inter' !important; font-size: 0.65rem !important; 
+            font-weight: 900 !important; text-transform: uppercase !important;
+            letter-spacing: 1px !important; padding: 8px 16px !important;
+            margin-left: 5px !important; border: 1px solid var(--border) !important;
+            background: var(--paper) !important; color: var(--ink) !important;
+            border-radius: 0 !important; cursor: pointer; transition: 0.2s;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background: var(--maroon) !important; color: white !important; border-color: var(--maroon) !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.3; cursor: default;
+        }
+
+        .dataTables_info { 
+            font-family: 'Inter'; font-size: 0.65rem; font-weight: 900; 
+            text-transform: uppercase; letter-spacing: 1px; opacity: 0.4;
+            padding-top: 20px;
+        }
+
+        footer { background: var(--maroon); color: white; padding: 40px 60px; font-family: 'Inter'; font-size: 0.7rem; font-weight: 900; letter-spacing: 2px; text-align: center;}
+    </style>
+</head>
+
+<body>
+    <aside th:replace="~{fragments :: side_masthead}"></aside>
+
+    <div class="ledger-wrapper">
+        <div class="ledger-header">
+            <div>
+                <span class="stack-label">Administrative Bureau</span>
+                <h2 class="ledger-title">Global Registry.</h2>
+            </div>
+            <a th:href="@{/signup}" class="btn-chronicle text-decoration-none">
+                <i class="fa-solid fa-plus me-1"></i> Enroll Identity
+            </a>
+        </div>
+
+        <div class="table-container">
+            <div class="table-responsive">
+                <table id="userTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Identity</th>
+                            <th>Dispatch Address</th>
+                            <th>Clearance</th>
+                            <th class="text-end">Operations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td style="font-family: 'Inter'; font-weight: 900; opacity: 0.3;" th:text="${'#' + user.id}">#1</td>
+                            <td>
+                                <span style="font-weight: 900; color: var(--ink); font-family: 'Inter'; text-transform: uppercase;" th:text="${user.name}">John Doe</span>
+                            </td>
+                            <td th:text="${user.email}" style="font-style: italic;">email@example.com</td>
+                            <td>
+                                <span th:if="${user.email.endsWith('@admin.com')}" 
+                                      style="background: var(--maroon); color: white; padding: 4px 10px; font-family: 'Inter'; font-size: 0.6rem; font-weight: 900;">ADMIN</span>
+                                <span th:unless="${user.email.endsWith('@admin.com')}" 
+                                      style="border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 4px 10px; font-family: 'Inter'; font-size: 0.6rem; font-weight: 900;">READER</span>
+                            </td>
+                            <td class="text-end">
+                                <a th:href="@{/admin/edit/{id}(id=${user.id})}" class="text-dark me-3" title="Edit">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </a>
+                                <a th:href="@{/admin/delete/{id}(id=${user.id})}" class="text-danger" 
+                                   onclick="return confirm('Archive this record permanently?')" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <footer>
+            THE CHRONICLE // INTERNAL REGISTRY // SECURE ACCESS ONLY
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <script th:inline="none">
+        $(document).ready(function() {
+            $('#userTable').DataTable({
+                "pageLength": 10,
+                // 'f' is search, 'rt' is table, 'i' is info, 'p' is pagination
+                "dom": '<"d-flex justify-content-between align-items-center mb-4"f>rt<"d-flex justify-content-between align-items-center mt-4"ip>',
+                "language": {
+                    "search": "",
+                    "searchPlaceholder": "FILTER ARCHIVES...",
+                    "paginate": {
+                        "previous": "← Previous",
+                        "next": "Next →"
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

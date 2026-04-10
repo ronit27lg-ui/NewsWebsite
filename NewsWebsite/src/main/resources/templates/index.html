@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CHRONICLE | 2026 Heritage Edition</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THEME SYSTEM --- */
+        :root {
+            --maroon: #4a0a0a;
+            --paper: #fdfcfb; 
+            --ink: #0f0f0f;
+            --accent-gold: #8e7341;
+            --heritage-paper: #f4f1ea; 
+            --border: rgba(0,0,0,0.12);
+            --transition-speed: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            --paper: #0a0a0a;         
+            --ink: #fdfcfb;           
+            --heritage-paper: #161616; 
+            --border: rgba(255,255,255,0.12);
+        }
+
+        /* --- GLOBAL --- */
+        body { 
+            background-color: var(--paper); 
+            color: var(--ink); 
+            font-family: 'Lora', serif; 
+            overflow-x: hidden;
+            margin: 0;
+            transition: background var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* --- SIDEBAR --- */
+        .side-masthead {
+            position: fixed; left: 0; top: 0; bottom: 0; width: 80px;
+            background: var(--maroon);
+            border-right: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            writing-mode: vertical-rl; transform: rotate(180deg); z-index: 1001;
+            transition: background var(--transition-speed);
+        }
+
+        .side-masthead h1 { 
+            font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900;
+            color: #ffffff; margin: 0; letter-spacing: 8px; 
+            transition: 0.5s; cursor: pointer;
+        }
+        .side-masthead:hover { background: var(--heritage-paper); }
+        .side-masthead:hover h1 { color: var(--maroon); letter-spacing: 12px; }
+        
+        body.dark-mode .side-masthead:hover { background: #fdfcfb !important; }
+        body.dark-mode .side-masthead:hover h1 { color: var(--maroon) !important; }
+
+        /* --- TICKER & NAV --- */
+        .market-strip-container {
+            margin-left: 80px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; background: var(--paper); height: 50px;
+            transition: background var(--transition-speed);
+        }
+        .live-tag {
+            background: var(--maroon); color: white; height: 100%; display: flex;
+            align-items: center; padding: 0 20px; font-family: 'Inter';
+            font-size: 0.65rem; font-weight: 900; letter-spacing: 1px;
+        }
+
+        .top-nav { 
+            margin-left: 80px; padding: 25px 60px; 
+            background: var(--paper); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 1000;
+            transition: background var(--transition-speed);
+        }
+
+        .nav-link-custom { 
+            font-family: 'Inter'; font-size: 0.75rem; font-weight: 900; 
+            text-transform: uppercase; color: var(--ink); text-decoration: none; 
+            letter-spacing: 1.5px; transition: 0.3s;
+        }
+        .nav-link-custom:hover { color: var(--maroon); }
+
+        .theme-toggle-pill {
+            border: 1px solid var(--border); padding: 6px 16px; border-radius: 50px;
+            cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-container { margin-left: 80px; padding: 0 60px 100px 60px; }
+        .hero-title { 
+            font-family: 'Playfair Display', serif; font-size: 5.5rem; font-weight: 900; 
+            line-height: 0.9; letter-spacing: -3px; margin: 60px 0 25px 0;
+        }
+
+        .article-card { 
+            background-color: var(--heritage-paper); padding: 25px; 
+            border: 1px solid var(--border); box-shadow: 3px 3px 0px var(--border);
+            transition: 0.4s; height: 100%;
+        }
+        .article-card:hover { transform: translateY(-8px); box-shadow: 8px 8px 0px var(--accent-gold); }
+        .headline { 
+            font-family: 'Inter'; font-weight: 900; font-size: 1.2rem; 
+            color: var(--ink); text-decoration: none; text-transform: uppercase;
+        }
+
+        /* --- FOOTER ELEMENTS --- */
+        footer { 
+            margin-left: 80px; 
+            background: var(--maroon); 
+            padding: 100px 60px 40px 60px; 
+            color: #ffffff; 
+            position: relative; 
+            overflow: hidden; 
+            transition: all var(--transition-speed); 
+        }
+        footer:hover { background: var(--heritage-paper); color: var(--ink); }
+        body.dark-mode footer:hover { background: #fdfcfb !important; color: #0f0f0f !important; }
+        body.dark-mode footer:hover * { color: #0f0f0f !important; }
+
+        .footer-bg-text { 
+            position: absolute; top: -20px; right: -30px; 
+            font-family: 'Playfair Display'; font-size: 18rem; 
+            font-weight: 900; opacity: 0.04; pointer-events: none; 
+        }
+
+        footer a { color: inherit !important; text-decoration: none !important; opacity: 0.7; transition: 0.3s; }
+        footer a:hover { opacity: 1; color: var(--accent-gold) !important; }
+
+        .social-link { font-size: 1.2rem; color: inherit; opacity: 0.6; transition: 0.3s; margin-right: 20px; }
+        .social-link:hover { opacity: 1; transform: translateY(-3px); }
+
+        .stack-label { font-family: 'Inter'; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; color: var(--accent-gold); margin-bottom: 15px; display: block; }
+        .btn-luxe { background: var(--ink); color: var(--paper); border: none; padding: 12px 30px; font-family: 'Inter'; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<aside class="side-masthead" onclick="window.location.href='/'">
+    <h1>THE CHRONICLE</h1>
+</aside>
+
+<div class="market-strip-container">
+    <div class="live-tag">LIVE WIRE</div>
+    <div class="flex-grow-1 h-100" id="ticker-wrapper"></div>
+</div>
+
+<nav class="top-nav d-flex justify-content-between align-items-center">
+    <div id="live-clock" class="small fw-900 opacity-50" style="font-family: 'Inter';"></div>
+    
+    <div class="d-flex align-items-center gap-4">
+        <div class="theme-toggle-pill" onclick="toggleDarkMode()">
+            <span id="theme-text" style="font-family: 'Inter'; font-size: 10px; font-weight: 900; text-transform: uppercase;">Ink Mode</span>
+            <i id="theme-icon" class="fas fa-moon"></i>
+        </div>
+
+        <div th:if="${session.loggedInUser}" class="d-flex align-items-center gap-4">
+            <a th:if="${session.loggedInUser.email.endsWith('@admin.com')}" href="/admin/dashboard" class="nav-link-custom" style="color: var(--accent-gold);">Dashboard</a>
+            <a href="/profile" class="nav-link-custom" style="color: var(--maroon); border-bottom: 2px solid var(--maroon);">
+                <i class="fas fa-user-circle me-1"></i>
+                <span th:text="${session.loggedInUser.name}">Correspondent</span>
+            </a>
+            <a href="/logout" class="nav-link-custom" style="opacity: 0.5;">Disconnect</a>
+        </div>
+
+        <div th:unless="${session.loggedInUser}" class="d-flex align-items-center gap-4">
+            <a href="/login" class="nav-link-custom">Identity</a>
+            <a href="/signup" class="btn-luxe">Join Now</a>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="hero-section">
+        <span th:if="${session.loggedInUser}" style="font-family: 'Inter'; font-size: 0.65rem; font-weight: 900; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px;">
+            Verified Correspondent: [[${session.loggedInUser.name}]] // Access Level: Standard
+        </span>
+        <span th:unless="${session.loggedInUser}" style="font-family: 'Inter'; font-size: 0.65rem; font-weight: 900; color: var(--maroon); text-transform: uppercase; letter-spacing: 2px;">
+            Intelligence Briefing // 2026 Archive
+        </span>
+
+        <h2 class="hero-title">The Silence of <br>the Machines.</h2>
+        <p class="lead text-muted" style="max-width: 750px;">A detailed investigation into the restructuring of digital sovereignty and human correspondence.</p>
+    </div>
+    
+    <div id="live-news-grid" class="row g-4 mt-4">
+        </div>
+</div>
+
+<footer>
+    <div class="footer-bg-text">CHRONICLE</div>
+    <div class="row align-items-start position-relative" style="z-index:2;">
+        <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+            <h2 style="font-family: 'Playfair Display'; font-weight: 900; font-size: 3.5rem; line-height: 1;">The<br>Chronicle.</h2>
+            <p class="mt-4" style="font-size: 0.8rem; opacity: 0.6; max-width: 300px; line-height: 1.6;">
+                The Heritage Edition is a decentralized archive of global events, providing sovereign intelligence for the modern correspondent since 1924.
+            </p>
+            <div class="d-flex mt-4">
+                <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0">
+            <span class="stack-label">Bureaus</span>
+            <div class="d-flex flex-column gap-2" style="font-family: 'Inter'; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                <a href="#">Global Dispatch</a>
+                <a href="#">Financial Brief</a>
+                <a href="#">Tech Sovereignty</a>
+                <a href="#">The Archive</a>
+            </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 col-6 mb-4 mb-md-0">
+            <span class="stack-label">Governance</span>
+            <div class="d-flex flex-column gap-2" style="font-family: 'Inter'; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Access</a>
+                <a href="#">Neural Ethics</a>
+                <a href="#">Cookie Vault</a>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-12 text-lg-end">
+            <span class="stack-label">System Status</span>
+            <p style="font-size: 0.75rem; font-family: 'Inter'; font-weight: 900; margin-bottom: 5px;">UTC // 2026.02.26</p>
+            <p style="font-size: 0.75rem; font-family: 'Inter'; font-weight: 900; opacity: 0.5;">NEURAL FEED: ACTIVE (99.8%)</p>
+            <p style="font-size: 0.75rem; font-family: 'Inter'; font-weight: 900; opacity: 0.5; margin-top: 20px;">NEW YORK // LONDON // TOKYO</p>
+            <div class="mt-4 pt-4 border-top border-secondary" style="font-size: 0.6rem; opacity: 0.4; text-transform: uppercase; letter-spacing: 1px;">
+                © 2026 The Chronicle Media Group. All Rights Reserved.
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div style="position: fixed; bottom: 20px; right: 20px; z-index: 2000; width: 400px; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.2));">
+ 
+	<script src='https://cdn.jotfor.ms/agent/embedjs/019d5c5f2a1d72318563e52500ef9417e781/embed.js'>
+	</script>
+    
+</div>
+
+<script>
+    function toggleDarkMode() {
+        const body = document.body;
+        const icon = document.getElementById('theme-icon');
+        const text = document.getElementById('theme-text');
+        body.classList.toggle('dark-mode');
+        
+        if (body.classList.contains('dark-mode')) {
+            icon.className = 'fas fa-sun'; text.innerText = 'Paper Mode';
+            loadTicker('dark'); 
+        } else {
+            icon.className = 'fas fa-moon'; text.innerText = 'Ink Mode';
+            loadTicker('light');
+        }
+    }
+
+    function loadTicker(theme = 'light') {
+        const wrapper = document.getElementById('ticker-wrapper');
+        wrapper.innerHTML = ''; 
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+        script.async = true;
+        script.innerHTML = JSON.stringify({
+            "symbols": [{"proName": "BITSTAMP:BTCUSD", "title": "BTC/USD"}, {"proName": "INDEX:SPX", "title": "S&P 500"}, {"proName": "FX_IDC:EURUSD", "title": "EUR/USD"}],
+            "colorTheme": theme, "isTransparent": true, "displayMode": "adaptive", "locale": "en"
+        });
+        wrapper.appendChild(script);
+    }
+
+    async function fetchLiveNews() {
+        const apiKey = '31d3663a6e7d446d8a45abafee2ad447'; 
+        const url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`;
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            const grid = document.getElementById('live-news-grid');
+            
+            data.articles.slice(0, 6).forEach((post) => {
+                if(!post.urlToImage || !post.title) return;
+                grid.innerHTML += `
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="article-card">
+                            <div style="overflow:hidden; margin-bottom:15px; border:1px solid var(--border);">
+                                <img src="${post.urlToImage}" style="width:100%; height:220px; object-fit:cover; transition: 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </div>
+                            <span class="stack-label" style="font-size:0.55rem; color:var(--accent-gold);">${post.source.name}</span>
+                            <a href="${post.url}" target="_blank" class="headline" style="font-size:1.1rem; line-height:1.3; display:block;">${post.title}</a>
+                        </div>
+                    </div>`;
+            });
+        } catch (e) { 
+            console.error(e); 
+            grid.innerHTML = "<p class='text-center opacity-50'>System sync failed. Please check your neural link.</p>";
+        }
+    }
+
+    window.onload = function() {
+        fetchLiveNews();
+        loadTicker('light');
+        document.getElementById('live-clock').innerHTML = new Date().toLocaleDateString('en-US', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'}).toUpperCase();
+    };
+</script>
+</body>
+</html>

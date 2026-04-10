@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENLISTMENT | THE CHRONICLE</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --maroon: #4a0a0a; --paper: #fdfcfb; --ink: #0f0f0f;
+            --accent-gold: #8e7341; --heritage-paper: #f4f1ea; 
+            --border: rgba(0,0,0,0.12); --transition-speed: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.dark-mode {
+            --paper: #0a0a0a; --ink: #fdfcfb; --heritage-paper: #161616; 
+            --border: rgba(255,255,255,0.12);
+        }
+
+        body { 
+            background-color: var(--paper); color: var(--ink); 
+            font-family: 'Lora', serif; margin: 0; transition: background var(--transition-speed); 
+            overflow-x: hidden;
+        }
+
+        /* --- SIGNATURE SIDEBAR --- */
+        .side-masthead {
+            position: fixed; left: 0; top: 0; bottom: 0; width: 80px;
+            background: var(--maroon); border-right: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            writing-mode: vertical-rl; transform: rotate(180deg); z-index: 1000;
+            transition: background var(--transition-speed);
+        }
+        .side-masthead h1 { 
+            font-family: 'Playfair Display'; font-size: 2.2rem; font-weight: 900; 
+            color: #fff; letter-spacing: 8px; margin: 0; cursor: pointer; transition: 0.5s;
+        }
+        .side-masthead:hover { background: var(--heritage-paper); }
+        .side-masthead:hover h1 { color: var(--maroon); letter-spacing: 12px; }
+        
+        /* Dark Mode Sidebar Hover Fix */
+        body.dark-mode .side-masthead:hover { background: #fdfcfb !important; }
+        body.dark-mode .side-masthead:hover h1 { color: var(--maroon) !important; }
+
+        /* --- BREATHING TOP NAV --- */
+        .top-nav { 
+            margin-left: 80px; padding: 25px 60px; 
+            background: var(--paper); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 999;
+            transition: background var(--transition-speed);
+        }
+        .scroll-progress-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--accent-gold); width: 0%; transition: width 0.1s ease-out; }
+
+        /* --- SPREAD LAYOUT --- */
+        .main-content { margin-left: 80px; }
+        .signup-grid {
+            display: grid; grid-template-columns: 1fr 1.5fr 1fr;
+            min-height: 80vh; border-bottom: 1px solid var(--border);
+        }
+        .col-manifesto { padding: 60px; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+        .col-form { padding: 80px 60px; background: var(--heritage-paper); display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--border); transition: background var(--transition-speed); }
+        .col-visual { padding: 60px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+
+        /* --- SIGNATURE ELEMENTS --- */
+        .signature-headline { 
+            font-family: 'Inter'; font-weight: 900; font-size: 3rem; 
+            color: var(--ink); border-bottom: 4px solid var(--ink); 
+            padding-bottom: 15px; margin-bottom: 40px; text-transform: uppercase; line-height: 0.85;
+        }
+        .input-luxe { 
+            background: transparent; border: none; border-bottom: 1px solid var(--border); 
+            padding: 20px 0; color: var(--ink); width: 100%; margin-bottom: 30px; font-family: 'Inter'; transition: 0.4s;
+        }
+        .input-luxe:focus { outline: none; border-bottom: 2px solid var(--maroon); padding-left: 10px; }
+        .btn-luxe { background: var(--ink); color: var(--paper); border: none; padding: 20px; font-family: 'Inter'; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; width: 100%; transition: 0.3s; cursor: pointer; }
+        .btn-luxe:hover { background: var(--maroon); color: #fff; transform: translateY(-3px); }
+
+        /* --- SIGNATURE HOVER FOOTER --- */
+        footer { 
+            margin-left: 80px; background: var(--maroon); padding: 100px 60px 40px 60px; 
+            color: #ffffff; position: relative; overflow: hidden;
+            transition: all var(--transition-speed);
+        }
+        footer:hover { background: var(--heritage-paper); color: var(--ink); }
+        
+        /* Dark Mode "Flashlight" Footer */
+        body.dark-mode footer:hover { background: #fdfcfb !important; color: #0f0f0f !important; }
+        body.dark-mode footer:hover * { color: #0f0f0f !important; }
+        body.dark-mode footer:hover .stack-label { color: var(--maroon) !important; }
+
+		footer a {
+		    color: inherit !important;       /* Forces link to match footer text color */
+		    text-decoration: none !important; /* Removes the default blue underline */
+		    transition: opacity 0.3s ease;   /* Smooth fade for the hover effect */
+		}
+
+		footer a:hover {
+		    opacity: 1 !important;           /* Full brightness on hover */
+		    color: var(--accent-gold) !important; /* A subtle gold pop for the active link */
+		}
+
+		/* Ensure stacks and labels also follow the inheritance */
+		.nav-stack a {
+		    opacity: 0.6; /* Keeps them subtle until hovered */
+		}
+        .footer-bg-text { position: absolute; top: -20px; right: -30px; font-family: 'Playfair Display'; font-size: 18rem; font-weight: 900; opacity: 0.04; pointer-events: none; white-space: nowrap; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; position: relative; z-index: 2; }
+        .stack-label { font-family: 'Inter'; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; color: var(--accent-gold); margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body onload="startTime()">
+
+<aside class="side-masthead"><h1 onclick="window.location.href='/'">THE CHRONICLE</h1></aside>
+
+<nav class="top-nav d-flex justify-content-between align-items-center">
+    <div id="live-clock" style="font-family: 'Inter'; font-weight: 900; font-size: 0.7rem; opacity: 0.5;"></div>
+    <div class="d-flex align-items-center gap-4">
+        <div class="theme-toggle-pill" style="border:1px solid var(--border); padding:6px 16px; border-radius:50px; cursor:pointer;" onclick="toggleDarkMode()">
+            <span id="theme-text" style="font-family:'Inter'; font-size:10px; font-weight:900;">INK MODE</span>
+        </div>
+        <a href="/" style="font-family: 'Inter'; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; color: var(--ink); text-decoration: none;">Archive</a>
+    </div>
+    <div class="scroll-progress-bar" id="scrollBar"></div>
+</nav>
+
+<div class="main-content">
+    <div class="signup-grid">
+        <div class="col-manifesto d-none d-xl-flex">
+            <span class="stack-label">Protocol: Enlistment</span>
+            <h3 style="font-family:'Playfair Display'; font-weight:900; font-size:2.5rem; line-height:1;">Humanity<br>Defined.</h3>
+            <p style="margin-top:30px; opacity:0.7; line-height:1.7;">Opt out of synthetic narratives. Join the sovereign record of the human experience.</p>
+        </div>
+
+		<div class="col-form">
+		    <h2 class="signature-headline">Join The<br>Archive.</h2>
+		    
+		    <div th:if="${error}" class="mb-4" 
+		         style="border-left: 3px solid var(--maroon); padding: 15px; background: rgba(74, 10, 10, 0.05);">
+		        <span class="stack-label" style="color: var(--maroon); margin-bottom: 5px;">Registry Warning</span>
+		        <p style="font-family: 'Inter'; font-size: 0.8rem; font-weight: 700; margin: 0; text-transform: uppercase;" 
+		           th:text="${error}"></p>
+		    </div>
+
+		    <form th:action="@{/register}" th:object="${user}" method="post">
+		        <input type="text" name="name" th:value="${user != null ? user.name : ''}" 
+		               class="input-luxe" placeholder="LEGAL NAME" required>
+		        
+		        <input type="email" name="email" th:value="${user != null ? user.email : ''}" 
+		               class="input-luxe" placeholder="CORRESPONDENCE EMAIL" required>
+		        
+		        <input type="password" name="password" 
+		               class="input-luxe" placeholder="ACCESS CIPHER" required>
+		        
+		        <button type="submit" class="btn-luxe">Initialize Identity</button>
+		    </form>
+		    
+		    <p class="mt-5 text-center" style="font-family:'Inter'; font-size:0.75rem; font-weight:700; opacity:0.6;">
+		        IDENTIFIED? <a href="/login" style="color:var(--maroon); text-decoration:none;">LOGIN HERE</a>
+		    </p>
+		</div>
+
+        <div class="col-visual d-none d-lg-flex">
+            <div style="border: 1px solid var(--ink); padding: 5px; background: var(--paper); box-shadow: 15px 15px 0px var(--border);">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2070&auto=format&fit=crop" style="width:100%; height:350px; object-fit:cover; filter:sepia(0.2);">
+            </div>
+            <div style="font-family:'Inter'; font-size:0.6rem; opacity:0.5; text-transform:uppercase; font-weight:900; margin-top:20px;">
+                Ref: 2026 Bureau of Sovereignty
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-bg-text">CHRONICLE</div>
+    <div class="footer-grid">
+        <div><h2 style="font-family: 'Playfair Display'; font-weight: 900; font-size: 3.5rem; line-height: 1;">The<br>Chronicle.</h2></div>
+        <div>
+            <span class="stack-label">Sovereignty</span>
+            <div class="d-flex flex-column gap-2" style="font-size:0.8rem; font-weight:700; opacity:0.6;">
+                <span>PRIVACY ACCORD</span>
+                <span>ENCRYPTION</span>
+            </div>
+        </div>
+        <div>
+            <span class="stack-label">Access</span>
+            <div class="d-flex flex-column gap-2" style="font-size:0.8rem; font-weight:700; opacity:0.6;">
+                <a href="/login" class="text-inherit text-decoration-none">IDENTITY</a>
+                <a href="/" class="text-inherit text-decoration-none">ARCHIVE</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function startTime() { document.getElementById('live-clock').innerHTML = new Date().toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'}).toUpperCase(); }
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        document.getElementById('theme-text').innerText = document.body.classList.contains('dark-mode') ? 'Paper Mode' : 'Ink Mode';
+    }
+    window.onscroll = function() {
+        const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        document.getElementById("scrollBar").style.width = scrolled + "%";
+    };
+    window.onload = startTime;
+</script>
+</body>
+</html>
